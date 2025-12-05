@@ -1,0 +1,5 @@
+function self_print(message, color) {
+    // Thank you, stripped version of JS, now I have to use ternary insted of default param value definition
+    color = typeof color !== "undefined" ? color : 20;
+    Orion.CharPrint(Player.Serial(), color, message);
+}

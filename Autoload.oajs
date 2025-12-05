@@ -1,0 +1,21 @@
+//#include Generic/helpers.oajs
+//#include Generic/types.oajs
+//#include Combat/heal.oajs
+//#include Combat/targeting.oajs
+//#include Combat/loot.oajs
+
+// Healing SETTINGS////
+const HEALING_THRESHOLD = 80; // Health % to start healing
+const TARGET_STATUSBAR_POSITION = { "x": 950, "y": 700 };
+
+function Autostart() {
+  scripts_to_run = [
+    'autoheal',
+  ]
+  for (_sc = 0; _sc < scripts_to_run.length; _sc++) {
+    Orion.Exec(scripts_to_run[_sc], true);
+  }
+}
+function test() {
+  lootFromContainer("g2", "test2");
+}

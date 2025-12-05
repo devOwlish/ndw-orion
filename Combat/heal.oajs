@@ -1,0 +1,29 @@
+function autoheal() {
+  Orion.Print(">> Healing | Healing at " + (Player.MaxHits() / 100) * HEALING_THRESHOLD + "HP (" + HEALING_THRESHOLD + "%)");
+  while (1) {
+    _bandages_count = Orion.Count(CLEAN_BANDAGES);
+    if (_bandages_count > 0) {
+      if (Player.Hits() < (Player.MaxHits() / 100) * HEALING_THRESHOLD || Player.Poisoned()) {
+        _poisoned = Player.Poisoned();
+        if (Player.Dead()) {
+          self_print("I'm dead, pausing script");
+          while (Player.Dead()) Orion.Wait(1000);
+        }
+        if (Player.Poisoned() && Orion.SkillValue("Healing") < 600) {
+          self_print("I'm poisoned and can't cure poison at current skill level");
+          while (Player.Poisoned()) Orion.Wait(1000);
+        }
+        Orion.BandageSelf();
+        Orion.WaitJournal("You fail|could not|the poison|full|You have healed|cured", Orion.Now(), Orion.Now() + 40 * 1000);
+        if (_bandages_count < 50) self_print(' [' + _bandages_count + "] bandages left!");
+        Orion.Wait(200);
+      }
+    } else {
+      if (Player.Dead()) {
+        self_print("I'm dead, pausing script");
+        while (Player.Dead()) Orion.Wait(1000);
+      }
+    }
+    Orion.Wait(100);
+  }
+}

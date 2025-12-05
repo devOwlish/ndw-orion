@@ -1,0 +1,9 @@
+function attack_nts() {
+  _target = Orion.TargetSystemSerial();
+  if (_target && Orion.FindObject(_target)) {
+    Orion.ShowStatusbar(_target, TARGET_STATUSBAR_POSITION["x"], TARGET_STATUSBAR_POSITION["y"]);
+    Orion.CharPrint(_target, 53, "-> Target <-");
+    if (!Player.WarMode()) Orion.WarMode(true);
+    Orion.Attack(_target);
+  }
+}
