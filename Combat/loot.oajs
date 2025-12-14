@@ -1,4 +1,4 @@
-function lootFromContainer(container, lootList) {
+function lootFromContainer(container, lootList, moveTo) {
   if (!Orion.OpenContainer(container)) { Orion.Print(">> lootFromContainer | Failed to open container: " + container); return; }
 
   contents = Orion.FindList(lootList, container);
@@ -8,7 +8,7 @@ function lootFromContainer(container, lootList) {
   contents.forEach(function (item) {
     idx++;
     Orion.Print(">> lootFromContainer | [" + idx + "/" + contents.length + "]");
-    Orion.MoveItem(item, 0, 'backpack');
+    Orion.MoveItem(item, 0, moveTo);
     Orion.Wait(200);
   });
 }
@@ -22,5 +22,18 @@ function targetLoot() {
   target = Orion.FindObject("lootTarget");
   if (!target) { Orion.Print(">> targetLoot | Invalid target"); return; }
 
-  lootFromContainer(target.Serial(), "Essentials");
+  lootFromContainer(target.Serial(), "Essentials", 'backpack');
+}
+
+function unloadToBank() {
+  contents = Orion.FindList("Essentials", 'backpack');
+  Orion.Print(">> unloadToBank | Found " + contents.length + " items to loot");
+
+  idx = 0;
+  contents.forEach(function (item) {
+    idx++;
+    Orion.Print(">> unloadToBank | [" + idx + "/" + contents.length + "]");
+    Orion.MoveItem(item, 0, Player.BankSerial());
+    Orion.Wait(200);
+  });
 }
