@@ -14,15 +14,9 @@ function lootFromContainer(container, lootList, moveTo) {
 }
 
 function targetLoot() {
-  Orion.Print(">> targetLoot | Please select your loot target...");
-  result = Orion.WaitForAddObject("lootTarget", 10000);
-
-  if (result != 1) { Orion.Print(">> targetLoot | No target selected"); return; }
-
-  target = Orion.FindObject("lootTarget");
-  if (!target) { Orion.Print(">> targetLoot | Invalid target"); return; }
-
-  lootFromContainer(target.Serial(), "Essentials", 'backpack');
+  targetFunction(function () {
+    lootFromContainer(Orion.FindObject("scriptTarget").Serial(), "Essentials", 'backpack');
+  });
 }
 
 function unloadToBank() {

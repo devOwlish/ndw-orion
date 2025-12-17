@@ -1,5 +1,6 @@
 //#include Generic/helpers.oajs
 //#include Generic/types.oajs
+//#include Generic/info.oajs
 //#include Combat/heal.oajs
 //#include Combat/targeting.oajs
 //#include Combat/loot.oajs

@@ -1,0 +1,52 @@
+function certSummary(container) {
+  const certificateRegexp = /Certificate[s]?\sTo\sUp\sSkill\s(\S+)\s([\d.s]+)/;
+
+  if (!Orion.OpenContainer(container)) { Orion.Print(">> lootFromContainer | Failed to open container: " + container); return; }
+
+  const certificates = Orion.FindType(0x2258, 'any', container);
+  if (certificates.length == 0) {
+    Orion.Print(">> cert_summary | No certificates found in container: " + container);
+    return;
+  }
+
+  skill_summary = {};
+  Orion.Print(">> cert_summary | Found " + certificates.length + " certificates");
+  TextWindow.Clear();
+  TextWindow.Open();
+  TextWindow.Print("Certificate Summary:");
+  certificates.forEach(function (cert) {
+    var cert = Orion.FindObject(cert);
+    var name = cert.Properties();
+    var match = name.match(certificateRegexp);
+
+    // Orion.Print(">> cert_summary | " + match.length);
+    // match.forEach(function (line) {
+    //   Orion.Print(">> cert_summary | .... " + line);
+    // });
+
+    if (!match || match.length < 3) {
+      Orion.Print(">> cert_summary | Failed to parse certificate name: " + name);
+      return;
+    }
+
+    if (match) {
+      skill_name = match[1];
+      skill_value = parseFloat(match[2]) * cert.Count();
+
+      if (!skill_summary.hasOwnProperty(skill_name)) {
+        skill_summary[skill_name] = 0;
+      }
+      skill_summary[skill_name] += skill_value;
+    }
+  });
+
+  Object.keys(skill_summary).forEach(function (skill) {
+    TextWindow.Print(" - " + skill + ": +" + skill_summary[skill].toFixed(1) + " points");
+  });
+}
+
+function targetCertSummary() {
+  targetFunction(function () {
+    certSummary(Orion.FindObject("scriptTarget").Serial());
+  });
+}
