@@ -19,7 +19,19 @@ function targetLoot() {
   });
 }
 
+
+function targetUnloadTo() {
+  targetFunction(function () {
+    unloadToContainer(Orion.FindObject("scriptTarget").Serial());
+  });
+}
+
 function unloadToBank() {
+  unloadToContainer(Player.BankSerial());
+}
+
+
+function unloadToContainer(container) {
   contents = Orion.FindList("Essentials", 'backpack');
   Orion.Print(">> unloadToBank | Found " + contents.length + " items to loot");
 
@@ -27,7 +39,7 @@ function unloadToBank() {
   contents.forEach(function (item) {
     idx++;
     Orion.Print(">> unloadToBank | [" + idx + "/" + contents.length + "]");
-    Orion.MoveItem(item, 0, Player.BankSerial());
+    Orion.MoveItem(item, 0, container);
     Orion.Wait(200);
   });
 }

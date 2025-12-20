@@ -2,6 +2,7 @@ function certSummary(container) {
   const certificateRegexp = /Certificate[s]?\sTo\sUp\sSkill\s(\S+)\s([\d.s]+)/;
 
   if (!Orion.OpenContainer(container)) { Orion.Print(">> lootFromContainer | Failed to open container: " + container); return; }
+  Orion.Wait(1000);
 
   const certificates = Orion.FindType(0x2258, 'any', container);
   if (certificates.length == 0) {
