@@ -12,6 +12,7 @@ const TARGET_STATUSBAR_POSITION = { "x": 950, "y": 700 };
 function Autostart() {
   scripts_to_run = [
     'autoheal',
+    'totemHeal',
   ]
   for (_sc = 0; _sc < scripts_to_run.length; _sc++) {
     Orion.Exec(scripts_to_run[_sc], true);

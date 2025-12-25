@@ -1,3 +1,15 @@
+function totemHeal() {
+  Orion.Print(">> Healing | Healing at " + (Player.MaxHits() / 100) * 50 + "HP (" + 50 + "%)");
+  while (1) {
+    if (Player.Dead()) continue;
+
+    if (Player.Hits() < (Player.MaxHits() / 100) * 50) {
+      Orion.Say("heal");
+      Orion.Wait(10000);
+    }
+  }
+}
+
 function autoheal() {
   Orion.Print(">> Healing | Healing at " + (Player.MaxHits() / 100) * HEALING_THRESHOLD + "HP (" + HEALING_THRESHOLD + "%)");
   while (1) {
@@ -23,3 +35,8 @@ function autoheal() {
     Orion.Wait(100);
   }
 }
+
+
+// 908
+// 730
+//
